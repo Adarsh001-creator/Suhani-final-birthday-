@@ -1,0 +1,851 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Happy Birthday Suhani 🎂</title>
+  <style>
+    :root{
+      --bg:#fff0f6;
+      --accent:#ff6b8a;
+      --text:#3a1030;
+    }
+    *{
+      box-sizing:border-box;
+      font-family:system-ui,-apple-system,Segoe UI,Roboto,'Helvetica Neue',Arial;
+    }
+    html,body{
+      margin:0;
+      padding:0;
+      height:100%;
+      background:var(--bg);
+      overflow-x:hidden;
+    }
+
+    /* ===== GENERIC PAGE LAYOUT ===== */
+    .page{
+      display:none;              /* by default HAR page hidden */
+      min-height:100vh;
+      padding:24px;
+      flex-direction:column;
+      align-items:center;
+      justify-content:center;
+      position:relative;
+    }
+    .page.active{
+      display:flex;              /* sirf active dikhai dega */
+    }
+
+    h1{
+      font-size:2.2rem;
+      margin:8px 0;
+      color:var(--text);
+      text-align:center;
+    }
+    .sub{
+      font-size:1rem;
+      color:#6b4056;
+      text-align:center;
+    }
+
+    .controls{
+      display:flex;
+      gap:12px;
+      margin-top:18px;
+      flex-wrap:wrap;
+      justify-content:center;
+    }
+    button{
+      background:linear-gradient(180deg,var(--accent),#ff4470);
+      border:0;
+      padding:10px 18px;
+      border-radius:12px;
+      color:white;
+      font-weight:600;
+      cursor:pointer;
+      box-shadow:0 6px 18px rgba(250,100,140,0.18);
+      outline:none;
+      font-size:0.95rem;
+    }
+    button.secondary{
+      background:transparent;
+      color:var(--accent);
+      border:2px solid var(--accent);
+      box-shadow:none;
+    }
+    button.ghost{
+      background:transparent;
+      color:#4a2b3a;
+      border:2px dashed rgba(74,43,58,0.25);
+      box-shadow:none;
+    }
+
+    /* ===== PAGE 1: COUPLE ===== */
+    .stage{
+      display:flex;
+      gap:26px;
+      align-items:flex-end;
+      justify-content:center;
+      margin-top:22px;
+      position:relative;
+      perspective:900px;
+    }
+    .char{
+      width:170px;
+      height:260px;
+      display:flex;
+      align-items:flex-end;
+      justify-content:center;
+      position:relative;
+      transition:transform 0.45s cubic-bezier(.25,.9,.2,1);
+      transform-style:preserve-3d;
+    }
+    .char-box{
+      width:160px;
+      height:240px;
+      border-radius:20px;
+      background:linear-gradient(180deg,#ffffff,#ffe5f0);
+      box-shadow:0 18px 40px rgba(0,0,0,0.12);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:10px;
+      transform:translateZ(10px);
+    }
+    /* PNG character image */
+    .char-img{
+      width:140px;
+      height:auto;
+      display:block;
+    }
+    .shadow{
+      position:absolute;
+      left:50%;
+      bottom:8px;
+      width:90px;
+      height:20px;
+      background:radial-gradient(circle at center,rgba(0,0,0,0.25),rgba(0,0,0,0));
+      border-radius:50%;
+      transform:translateX(-50%);
+      opacity:0.6;
+      transition:transform 0.3s ease,opacity 0.3s ease;
+    }
+    .shadow.small{
+      transform:translateX(-50%) scaleX(0.8);
+      opacity:0.45;
+    }
+
+    .heart-pop{
+      position:absolute;
+      left:50%;
+      top:35%;
+      transform:translate(-50%,0) scale(0);
+      opacity:0;
+      transition:transform 0.50s ease,opacity 0.28s ease;
+      pointer-events:none;
+      z-index:5;
+    }
+    .heart-pop svg{
+      width:150px;
+      height:150px;
+    }
+    .heart-pop.show{
+      transform:translate(-50%,-10px) scale(1.05);
+      opacity:1;
+    }
+    .hug-pop{
+  position:absolute;
+  left:50%;
+  top:40%;   /* hug emoji aur bhi thoda niche */
+  transform:translate(-50%,0) scale(0);
+  opacity:0;
+  font-size:70px;
+  transition:transform 0.45s ease, opacity 0.3s ease;
+  pointer-events:none;
+  z-index:5;
+}
+
+.hug-pop.show{
+  transform:translate(-50%, -10px) scale(1.1);
+  opacity:1;
+}
+
+    .kiss-boy{
+      transform:translateX(40px) translateZ(8px) rotateY(-4deg);
+    }
+    .kiss-girl{
+      transform:translateX(-40px) translateZ(8px) rotateY(4deg);
+    }
+    .hug-boy{
+      transform:translateX(28px) translateZ(12px) scale(1.03);
+    }
+    .hug-girl{
+      transform:translateX(-28px) translateZ(12px) scale(1.03);
+    }
+
+    .next-wrap{
+      position:fixed;
+      right:18px;
+      bottom:18px;
+      z-index:10;
+    }
+
+    /* ===== PAGE 2: CAKE ===== */
+    .page2{
+      background:
+        radial-gradient(circle at 20% 0%, #ffe6f0 0%, transparent 55%),
+        radial-gradient(circle at 80% 100%, #ffeaf8 0%, transparent 55%),
+        linear-gradient(135deg,#ffb3c6,#ffe6f7);
+    }
+    .floating-hearts{
+      position:absolute;
+      inset:0;
+      overflow:hidden;
+      pointer-events:none;
+      z-index:1;
+    }
+    .floating-hearts span{
+      position:absolute;
+      font-size:26px;
+      opacity:0.18;
+      animation:heartFloat 9s linear infinite;
+    }
+    .floating-hearts span:nth-child(1){left:8%;animation-delay:0s;}
+    .floating-hearts span:nth-child(2){left:26%;animation-delay:2s;}
+    .floating-hearts span:nth-child(3){left:46%;animation-delay:4s;}
+    .floating-hearts span:nth-child(4){left:66%;animation-delay:1s;}
+    .floating-hearts span:nth-child(5){left:84%;animation-delay:3s;}
+    @keyframes heartFloat{
+      0%{transform:translateY(110%);}
+      100%{transform:translateY(-20%);}
+    }
+
+    .page2-inner{
+      position:relative;
+      z-index:2;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      text-align:center;
+      max-width:600px;
+    }
+    .cake-wrap{
+      margin-top:12px;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      gap:18px;
+    }
+    .cake{
+      width:320px;
+      height:220px;
+      position:relative;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      flex-direction:column;
+    }
+    .cake-plate{
+      width:340px;
+      height:32px;
+      background:radial-gradient(circle at 40% 20%, #fff,#ffeef7);
+      border-radius:18px;
+      box-shadow:0 10px 30px rgba(90,30,60,0.18);
+      position:absolute;
+      bottom:0;
+      left:50%;
+      transform:translateX(-50%);
+    }
+    .tier{
+      width:260px;
+      height:80px;
+      border-radius:20px;
+      background:linear-gradient(180deg,#ffd6e6,#ffccd9);
+      box-shadow:0 18px 40px rgba(90,30,60,0.16);
+      position:relative;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+    }
+    .tier.top{
+      width:220px;
+      height:86px;
+      margin-bottom:4px;
+      background:linear-gradient(180deg,#ffeef4,#fff7f9);
+    }
+    .icing{
+      position:absolute;
+      top:-10px;
+      width:90%;
+      height:30px;
+      background:linear-gradient(180deg,#fff,#fff3f6);
+      border-radius:16px;
+      box-shadow:inset 0 -6px 12px rgba(200,120,160,0.12);
+    }
+    .candles{
+      position:absolute;
+      top:-22px;
+      left:50%;
+      transform:translateX(-50%);
+      display:flex;
+      align-items:flex-end;
+      justify-content:center;
+    }
+    .candle{
+      width:12px;
+      height:46px;
+      background:#fff6c8;
+      border-radius:6px;
+      margin:0 6px;
+      display:flex;
+      align-items:flex-start;
+      justify-content:center;
+      box-shadow:0 6px 16px rgba(0,0,0,0.12);
+      position:relative;
+    }
+    .candle-stripe{
+      width:2px;
+      height:100%;
+      background:rgba(255,150,150,0.35);
+      position:absolute;
+      left:50%;
+      transform:translateX(-50%) rotate(10deg);
+    }
+    .flame{
+      width:10px;
+      height:14px;
+      border-radius:50% 50% 40% 40%;
+      margin-top:-9px;
+      background:linear-gradient(180deg,#ffd25a,#ff8b6a);
+      box-shadow:0 6px 18px rgba(255,150,100,0.6);
+      animation:flicker 420ms infinite;
+      transition:opacity 0.25s ease;
+    }
+    .flame.off{
+      opacity:0;
+      box-shadow:none;
+      animation:none;
+    }
+    @keyframes flicker{
+      0%{transform:scale(1);}
+      25%{transform:scaleY(0.9);}
+      50%{transform:scale(1.05);}
+      75%{transform:scaleY(0.95);}
+      100%{transform:scale(1);}
+    }
+    .cake-shadow{
+      position:absolute;
+      bottom:4px;
+      left:50%;
+      transform:translateX(-50%);
+      width:260px;
+      height:24px;
+      background:radial-gradient(circle at center,rgba(0,0,0,0.25),rgba(0,0,0,0));
+      border-radius:50%;
+      opacity:0.35;
+    }
+    .message-overlay{
+      position:absolute;
+      left:50%;
+      top:18%;
+      transform:translateX(-50%);
+      pointer-events:none;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      gap:6px;
+    }
+    .msg-line{
+      background:rgba(255,255,255,0.96);
+      padding:8px 14px;
+      border-radius:14px;
+      box-shadow:0 12px 30px rgba(90,30,60,0.28);
+      font-size:0.95rem;
+      color:#4b1c35;
+      opacity:0;
+      transform:translateY(24px);
+    }
+    .msg-line.show{
+      animation:riseIn 0.75s forwards cubic-bezier(.25,.9,.2,1);
+    }
+    @keyframes riseIn{
+      0%{opacity:0;transform:translateY(24px) scale(0.96);}
+      100%{opacity:1;transform:translateY(0) scale(1);}
+    }
+
+    .nav-bottom{
+      margin-top:18px;
+      display:flex;
+      gap:10px;
+      justify-content:center;
+      flex-wrap:wrap;
+    }
+
+    /* Confetti */
+    #confettiCanvas{
+      position:fixed;
+      left:0;
+      top:0;
+      width:100%;
+      height:100%;
+      pointer-events:none;
+      z-index:5;
+      display:none;
+    }
+
+    /* ===== PAGE 3: PHOTO GALLERY ===== */
+    .page3{
+      background:
+        radial-gradient(circle at 10% 0%, #ffe4f0 0%, transparent 55%),
+        radial-gradient(circle at 90% 100%, #ffeaf5 0%, transparent 55%),
+        linear-gradient(145deg,#f9c5d1,#ffe6f7);
+    }
+    .gallery-inner{
+      max-width:900px;
+      width:100%;
+      position:relative;
+      z-index:2;
+    }
+    .gallery-title{
+      text-align:center;
+      font-size:1.6rem;
+      color:#5a2940;
+      margin-bottom:10px;
+    }
+    .gallery-sub{
+      text-align:center;
+      font-size:0.98rem;
+      color:#6b4056;
+      margin-bottom:20px;
+    }
+    .photo-row{
+      display:flex;
+      flex-wrap:wrap;
+      gap:16px;
+      justify-content:center;
+    }
+    .photo-card{
+      width:260px;
+      position:relative;
+      padding-top:26px;
+    }
+    .hanger-wire{
+      position:absolute;
+      top:0;
+      left:50%;
+      width:2px;
+      height:26px;
+      background:rgba(55,65,81,0.4);
+      transform:translateX(-50%);
+    }
+    .hanger-dot{
+      position:absolute;
+      top:-5px;
+      left:50%;
+      width:10px;
+      height:10px;
+      border-radius:50%;
+      background:#4b5563;
+      transform:translateX(-50%);
+    }
+    .photo-frame{
+      background:#fff;
+      border-radius:18px;
+      box-shadow:0 16px 34px rgba(0,0,0,0.14);
+      padding:8px;
+    }
+    .photo-frame img{
+      width:100%;
+      height:180px;
+      object-fit:cover;
+      border-radius:12px;
+      display:block;
+    }
+    .photo-caption{
+      margin-top:8px;
+      font-size:0.95rem;
+      color:#4b1c35;
+      text-align:center;
+    }
+
+    .back-wrap{
+      position:fixed;
+      left:18px;
+      bottom:18px;
+      z-index:10;
+    }
+
+    @media (max-width:640px){
+      .page{padding:18px;}
+      .stage{flex-direction:column;gap:14px;}
+      .char{width:150px;height:240px;}
+      .cake{width:260px;height:200px;}
+      .cake-plate{width:280px;}
+      .photo-card{width:90%;}
+    }
+  </style>
+</head>
+<body>
+  <!-- PAGE 1: CHIBI COUPLE WITH PNG IMAGES -->
+  <section id="page1" class="page active" aria-label="Couple">
+    <h1>Happy birthday <span style="color:var(--accent)">Suhani</span> 😘</h1>
+    <div class="sub">Kiss ya Hug dabao, dekho hamara cute sa chibi love moment 💖</div>
+
+    <div class="stage" role="group" aria-label="chibi couple">
+      <!-- Boy LEFT -->
+      <div class="char" id="boyChar">
+        <div class="char-box">
+          <img src="boy-chibi.png" alt="Cute chibi boy" class="char-img">
+        </div>
+        <div class="shadow" id="shadowBoy"></div>
+      </div>
+
+      <!-- Heart in center -->
+      <div class="heart-pop" id="centerHeart">
+        <svg viewBox="0 0 32 29">
+          <path d="M23.6 2c-2.4 0-4.1 1.6-4.6 2.2-.5-.6-2.2-2.2-4.6-2.2-3.8 0-6.4 3.2-6.4 6.1 0 7.3 11.2 11.2 11.2 11.2S30 15.4 30 8.1C30 5.2 27.4 2 23.6 2z"
+                fill="#ff6b8a"/>
+        </svg>
+      </div>
+      <!-- Hug Emoji -->
+<div class="hug-pop" id="hugPop">🫂</div>
+
+      <!-- Girl RIGHT -->
+      <div class="char" id="girlChar">
+        <div class="char-box">
+          <img src="girl-chibi.png" alt="Cute chibi girl" class="char-img">
+        </div>
+        <div class="shadow" id="shadowGirl"></div>
+      </div>
+    </div>
+
+    <div class="controls" role="group" aria-label="actions">
+      <button id="kissBtn">Kiss 💋</button>
+      <button id="hugBtn">Hug 🤗</button>
+    </div>
+
+    <div class="next-wrap">
+      <button id="nextBtn1" class="secondary">Next →</button>
+    </div>
+  </section>
+  <!-- PAGE 2: CAKE + MESSAGE -->
+  <section id="page2" class="page page2" aria-label="Cake & Wish">
+    <div class="floating-hearts">
+      <span>❤</span><span>❤</span><span>❤</span><span>❤</span><span>❤</span>
+    </div>
+
+    <div class="page2-inner">
+      <h1 style="color:var(--accent)">Happy Birthday, my Love 💘</h1>
+
+      <div class="cake-wrap">
+        <div class="cake" id="cake">
+          <div class="tier top">
+            <div class="icing"></div>
+            <div class="candles" id="candles"></div>
+          </div>
+          <div style="height:10px"></div>
+          <div class="tier">
+            <div class="icing" style="top:-8px;"></div>
+          </div>
+          <div class="cake-shadow"></div>
+          <div class="cake-plate"></div>
+
+          <div class="message-overlay" id="messageOverlay"></div>
+        </div>
+
+        <button id="blowBtn">Blow Candles 🕯️</button>
+      </div>
+
+      <p style="margin-top:16px;font-size:0.98rem;color:#5a2940;">
+        Blow karo, candles bujhao, aur dekho tumhare liye mera special message cake ke upar aata hua 💝
+      </p>
+
+      <div class="nav-bottom">
+        <button id="backFrom2" class="ghost">Back ←</button>
+        <button id="nextBtn2" class="secondary">Next →</button>
+      </div>
+    </div>
+
+    <canvas id="confettiCanvas"></canvas>
+  </section>
+
+  <!-- PAGE 3: HANGING PHOTOS -->
+  <section id="page3" class="page page3" aria-label="Memories">
+    <div class="gallery-inner">
+      <h2 class="gallery-title">Hamari Pyari Yaadein 💞</h2>
+      <p class="gallery-sub">
+        Ye kuch pal jo maine tumhare saath jeeye hain, woh mere liye sabse zyada special hain, Suhani. 💗
+      </p>
+
+      <div class="photo-row">
+        <!-- Photo 1 -->
+        <div class="photo-card">
+          <div class="hanger-dot"></div>
+          <div class="hanger-wire"></div>
+          <div class="photo-frame">
+            <img src="photo1.jpg" alt="Hamari yaad 1">
+          </div>
+          <div class="photo-caption">
+            Jab tum haste ho, mera pura din bright ho jaata hai ✨
+          </div>
+        </div>
+
+        <!-- Photo 2 -->
+        <div class="photo-card">
+          <div class="hanger-dot"></div>
+          <div class="hanger-wire"></div>
+          <div class="photo-frame">
+            <img src="photo2.jpg" alt="Hamari yaad 2">
+          </div>
+          <div class="photo-caption">
+            Tumhare saath har chhota moment bhi itna special lagta hai 💞
+          </div>
+        </div>
+
+        <!-- Photo 3 -->
+        <div class="photo-card">
+          <div class="hanger-dot"></div>
+          <div class="hanger-wire"></div>
+          <div class="photo-frame">
+            <img src="photo3.jpg" alt="Hamari yaad 3">
+          </div>
+          <div class="photo-caption">
+            Bas aise hi hamesha mere saath rehna, meri jaan Suhani 💘
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="back-wrap">
+      <button id="backFrom3" class="ghost">Back ←</button>
+    </div>
+  </section>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      /* ===== PAGE HANDLING ===== */
+      const page1 = document.getElementById('page1');
+      const page2 = document.getElementById('page2');
+      const page3 = document.getElementById('page3');
+
+      function showPage(pageNumber){
+        page1.classList.remove('active');
+        page2.classList.remove('active');
+        page3.classList.remove('active');
+        if(pageNumber === 1) page1.classList.add('active');
+        if(pageNumber === 2) page2.classList.add('active');
+        if(pageNumber === 3) page3.classList.add('active');
+      }
+
+      // start on page 1
+      showPage(1);
+
+      const nextBtn1   = document.getElementById('nextBtn1');
+      const nextBtn2   = document.getElementById('nextBtn2');
+      const backFrom2  = document.getElementById('backFrom2');
+      const backFrom3  = document.getElementById('backFrom3');
+
+      nextBtn1.addEventListener('click', () => showPage(2));
+      backFrom2.addEventListener('click', () => showPage(1));
+      nextBtn2.addEventListener('click', () => showPage(3));
+      backFrom3.addEventListener('click', () => showPage(2));
+
+      /* ===== PAGE 1: COUPLE ===== */
+      const kissBtn   = document.getElementById('kissBtn');
+      const hugBtn    = document.getElementById('hugBtn');
+      const boyChar   = document.getElementById('boyChar');
+      const girlChar  = document.getElementById('girlChar');
+      const shadowBoy = document.getElementById('shadowBoy');
+      const shadowGirl= document.getElementById('shadowGirl');
+      const centerHeart = document.getElementById('centerHeart');
+
+      function resetChars() {
+        boyChar.classList.remove('kiss-boy','hug-boy');
+        girlChar.classList.remove('kiss-girl','hug-girl');
+        shadowBoy.classList.remove('small');
+        shadowGirl.classList.remove('small');
+        centerHeart.classList.remove('show');
+      }
+
+      kissBtn.addEventListener('click', function () {
+        resetChars();
+        boyChar.classList.add('kiss-boy');
+        girlChar.classList.add('kiss-girl');
+        shadowBoy.classList.add('small');
+        shadowGirl.classList.add('small');
+        centerHeart.classList.add('show');
+
+        setTimeout(function () {
+          centerHeart.classList.remove('show');
+          boyChar.classList.remove('kiss-boy');
+          girlChar.classList.remove('kiss-girl');
+          shadowBoy.classList.remove('small');
+          shadowGirl.classList.remove('small');
+        }, 950);
+      });
+
+      hugBtn.addEventListener('click', function () {
+        resetChars();
+        boyChar.classList.add('hug-boy');
+        girlChar.classList.add('hug-girl');
+        shadowBoy.classList.add('small');
+        shadowGirl.classList.add('small');
+        const hugPop = document.getElementById('hugPop');
+    hugPop.classList.add('show');
+    setTimeout(() => {
+      hugPop.classList.remove('show');
+    }, 900);
+
+        setTimeout(function () {
+          boyChar.classList.remove('hug-boy');
+          girlChar.classList.remove('hug-girl');
+          shadowBoy.classList.remove('small');
+          shadowGirl.classList.remove('small');
+        }, 950);
+      });
+
+      /* ===== PAGE 2: CAKE & MESSAGE ===== */
+      const blowBtn         = document.getElementById('blowBtn');
+      const candlesContainer = document.getElementById('candles');
+      const messageOverlay   = document.getElementById('messageOverlay');
+
+      let blown = false;
+
+      function createCandles(count) {
+        candlesContainer.innerHTML = '';
+        for (let i = 0; i < count; i++) {
+          const candle = document.createElement('div');
+          candle.className = 'candle';
+
+          const stripe = document.createElement('div');
+          stripe.className = 'candle-stripe';
+
+          const flame = document.createElement('div');
+          flame.className = 'flame';
+
+          candle.appendChild(stripe);
+          candle.appendChild(flame);
+          candlesContainer.appendChild(candle);
+        }
+        blown = false;
+      }
+
+      function resetCandles() {
+        document.querySelectorAll('.flame').forEach(f => f.classList.remove('off'));
+        blown = false;
+      }
+
+      function resetMessage() {
+        messageOverlay.innerHTML = '';
+      }
+
+      // initialize candles when second page first shown
+      createCandles(9);
+
+      blowBtn.addEventListener('click', function () {
+        if (blown) return;
+        blown = true;
+        document.querySelectorAll('.flame').forEach(f => f.classList.add('off'));
+        showMessageSequence();
+        launchConfetti();
+      });
+
+      function showMessageSequence() {
+        resetMessage();
+        const lines = [
+          'Happy Birthday My Love 💖',
+          'Suhani, tum meri life ka sabse pyara hissa ho.',
+          'I love you forever 💘'
+        ];
+        lines.forEach((text, index) => {
+          const lineEl = document.createElement('div');
+          lineEl.className = 'msg-line';
+          lineEl.textContent = text;
+          messageOverlay.appendChild(lineEl);
+
+          setTimeout(() => {
+            lineEl.classList.add('show');
+          }, 500 + index * 1400);
+        });
+      }
+
+      /* ===== CONFETTI ===== */
+      const confettiCanvas = document.getElementById('confettiCanvas');
+      const ctx = confettiCanvas.getContext && confettiCanvas.getContext('2d');
+      let confettiPieces = [];
+      let confettiAnimationId = null;
+
+      function resizeConfetti() {
+        confettiCanvas.width = window.innerWidth;
+        confettiCanvas.height = window.innerHeight;
+      }
+      window.addEventListener('resize', resizeConfetti);
+      resizeConfetti();
+
+      function launchConfetti() {
+        if (!ctx) return;
+        confettiCanvas.style.display = 'block';
+        confettiPieces = [];
+        const colors = ['#ff6b8a','#ffd25a','#ff9bc0','#ffd6e6','#ff8b6a','#ffd9e0'];
+
+        for (let i = 0; i < 120; i++) {
+          confettiPieces.push({
+            x: Math.random() * confettiCanvas.width,
+            y: -20 - Math.random() * 200,
+            vx: (Math.random() - 0.5) * 4,
+            vy: 2 + Math.random() * 4,
+            r: 4 + Math.random() * 4,
+            color: colors[Math.floor(Math.random() * colors.length)],
+            rot: Math.random() * 360,
+            vr: (Math.random() - 0.5) * 6
+          });
+        }
+
+        if (confettiAnimationId !== null) {
+          cancelAnimationFrame(confettiAnimationId);
+        }
+
+        function render() {
+          ctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+          for (const p of confettiPieces) {
+            p.x += p.vx;
+            p.y += p.vy;
+            p.vy += 0.03;
+            p.rot += p.vr;
+
+            if (p.y > confettiCanvas.height + 40) {
+              p.y = -20;
+              p.vy = 2 + Math.random() * 4;
+            }
+
+            ctx.save();
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.rot * Math.PI / 180);
+            ctx.fillStyle = p.color;
+            ctx.fillRect(-p.r / 2, -p.r / 2, p.r, p.r * 1.8);
+            ctx.restore();
+          }
+          confettiAnimationId = requestAnimationFrame(render);
+        }
+        render();
+      }
+
+      function stopConfetti() {
+        if (!ctx) return;
+        if (confettiAnimationId !== null) {
+          cancelAnimationFrame(confettiAnimationId);
+          confettiAnimationId = null;
+        }
+        ctx.clearRect(0,0,confettiCanvas.width,confettiCanvas.height);
+        confettiCanvas.style.display = 'none';
+      }
+
+      // jab back page1 pe jao to reset cake state
+      backFrom2.addEventListener('click', () => {
+        resetCandles();
+        resetMessage();
+        stopConfetti();
+      });
+    });
+  </script>
+</body>
+</html>
